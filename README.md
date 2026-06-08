@@ -118,3 +118,7 @@ and gotchas live in [`CLAUDE.md`](CLAUDE.md).
 ## Not yet ported (deferred from the web app)
 
 Picture-in-Picture / floating mini-window and the fullscreen alarm view.
+
+## License
+
+[MIT](LICENSE).
