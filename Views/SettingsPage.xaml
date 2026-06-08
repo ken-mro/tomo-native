@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:Tomo.Services.Localization"
+             xmlns:vm="clr-namespace:Tomo.ViewModels"
+             x:Class="Tomo.Views.SettingsPage"
+             x:Name="Page"
+             x:DataType="vm:SettingsViewModel"
+             Title="{loc:Translate Settings_Title}"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Bg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,16,22,32" Spacing="22" MaximumWidthRequest="520" HorizontalOptions="Center">
+
+            <!-- Custom header (replaces the Shell nav bar so there's no off-brand blue) -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center" Margin="0,0,0,4">
+                <Border WidthRequest="40" HeightRequest="40" BackgroundColor="{DynamicResource Surface2}"
+                        StrokeThickness="0" SemanticProperties.Description="{loc:Translate Settings_Done}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Path Data="M15 5l-7 7 7 7" Aspect="Uniform" WidthRequest="20" HeightRequest="20"
+                          HorizontalOptions="Center" VerticalOptions="Center"
+                          Stroke="{DynamicResource TextColor}" StrokeThickness="2.4"
+                          StrokeLineCap="Round" StrokeLineJoin="Round" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CloseCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+                <Label Grid.Column="1" Text="{loc:Translate Settings_Title}" VerticalOptions="Center"
+                       FontFamily="FredokaMedium" FontSize="22" TextColor="{DynamicResource TextColor}" />
+            </Grid>
+
+            <!-- Timers -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{loc:Translate Settings_Timers}" Style="{StaticResource SectionHeading}" />
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto" VerticalOptions="Center">
+                    <Label Text="{loc:Translate Settings_WorkDuration}" Style="{StaticResource FieldLabel}" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                        <Label Text="{Binding WorkMin}" VerticalOptions="Center" FontFamily="QuicksandSemiBold" />
+                        <Stepper Minimum="1" Maximum="180" Increment="1" Value="{Binding WorkMin}" />
+                    </HorizontalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_ShortDuration}" Style="{StaticResource FieldLabel}" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                        <Label Text="{Binding ShortMin}" VerticalOptions="Center" FontFamily="QuicksandSemiBold" />
+                        <Stepper Minimum="1" Maximum="60" Increment="1" Value="{Binding ShortMin}" />
+                    </HorizontalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_LongDuration}" Style="{StaticResource FieldLabel}" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                        <Label Text="{Binding LongMin}" VerticalOptions="Center" FontFamily="QuicksandSemiBold" />
+                        <Stepper Minimum="1" Maximum="60" Increment="1" Value="{Binding LongMin}" />
+                    </HorizontalStackLayout>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_LongEvery}" Style="{StaticResource FieldLabel}" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                        <Label Text="{Binding LongEvery}" VerticalOptions="Center" FontFamily="QuicksandSemiBold" />
+                        <Stepper Minimum="1" Maximum="12" Increment="1" Value="{Binding LongEvery}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Behavior -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{loc:Translate Settings_Behavior}" Style="{StaticResource SectionHeading}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_AutoStartBreaks}" Style="{StaticResource FieldLabel}" />
+                    <Switch Grid.Column="1" IsToggled="{Binding AutoStartBreaks}" OnColor="{StaticResource Tomato}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_AutoStartPomodoros}" Style="{StaticResource FieldLabel}" />
+                    <Switch Grid.Column="1" IsToggled="{Binding AutoStartPomodoros}" OnColor="{StaticResource Tomato}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_Ticking}" Style="{StaticResource FieldLabel}" />
+                    <Switch Grid.Column="1" IsToggled="{Binding TickingEnabled}" OnColor="{StaticResource Tomato}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_BackgroundAlarm}" Style="{StaticResource FieldLabel}" />
+                    <Switch Grid.Column="1" IsToggled="{Binding BackgroundAlarm}" OnColor="{StaticResource Tomato}" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- Sound -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{loc:Translate Settings_Sound}" Style="{StaticResource SectionHeading}" />
+                <Label Text="{loc:Translate Settings_Volume}" Style="{StaticResource FieldLabel}" />
+                <Slider Minimum="0" Maximum="100" Value="{Binding VolumePercent}"
+                        MinimumTrackColor="{StaticResource Tomato}" ThumbColor="{StaticResource Tomato}" />
+
+                <Label Text="{loc:Translate Settings_AlarmSound}" Style="{StaticResource FieldLabel}" Margin="0,4,0,0" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sounds}" Spacing="6">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SoundRow">
+                            <Border BackgroundColor="{DynamicResource Surface2}" StrokeThickness="0" Padding="12,8">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                                    <Label Grid.Column="0" VerticalOptions="Center" FontSize="16"
+                                           Text="{Binding IsSelected, Converter={StaticResource RadioGlyph}}"
+                                           TextColor="{StaticResource TomatoDark}" />
+                                    <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center"
+                                           FontFamily="QuicksandSemiBold" />
+                                    <Button Grid.Column="2" Text="▶" FontSize="13"
+                                            Style="{StaticResource GhostButton}" WidthRequest="34" HeightRequest="34"
+                                            Command="{Binding Source={x:Reference Page}, Path=BindingContext.PreviewCommand}"
+                                            CommandParameter="{Binding Id}" />
+                                    <Button Grid.Column="3" Text="🗑" FontSize="13" IsVisible="{Binding IsCustom}"
+                                            Style="{StaticResource GhostButton}" WidthRequest="34" HeightRequest="34"
+                                            Command="{Binding Source={x:Reference Page}, Path=BindingContext.DeleteCustomCommand}" />
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={x:Reference Page}, Path=BindingContext.SelectSoundCommand}"
+                                            CommandParameter="{Binding Id}" />
+                                    </Grid.GestureRecognizers>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Button Text="{loc:Translate Settings_UploadSound}" Command="{Binding UploadCommand}"
+                        Style="{StaticResource SoftButton}" HorizontalOptions="Start" />
+            </VerticalStackLayout>
+
+            <!-- Appearance -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{loc:Translate Settings_Appearance}" Style="{StaticResource SectionHeading}" />
+                <Label Text="{loc:Translate Settings_Language}" Style="{StaticResource FieldLabel}" />
+                <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center">
+                    <Border Style="{StaticResource OptionPill}" Margin="0,0,8,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="19" />
+                        </Border.StrokeShape>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding CurrentLanguage}" Value="en">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Tomato}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Label Text="English" Style="{StaticResource OptionPillText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding CurrentLanguage}" Value="en">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SetLanguageCommand}" CommandParameter="en" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border Style="{StaticResource OptionPill}" Margin="0,0,8,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="19" />
+                        </Border.StrokeShape>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding CurrentLanguage}" Value="ja">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Tomato}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Label Text="日本語" Style="{StaticResource OptionPillText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding CurrentLanguage}" Value="ja">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SetLanguageCommand}" CommandParameter="ja" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border Style="{StaticResource OptionPill}" Margin="0,0,8,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="19" />
+                        </Border.StrokeShape>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding CurrentLanguage}" Value="zh">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Tomato}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Label Text="中文" Style="{StaticResource OptionPillText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding CurrentLanguage}" Value="zh">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SetLanguageCommand}" CommandParameter="zh" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border Style="{StaticResource OptionPill}" Margin="0,0,8,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="19" />
+                        </Border.StrokeShape>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding CurrentLanguage}" Value="es">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Tomato}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Label Text="Español" Style="{StaticResource OptionPillText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding CurrentLanguage}" Value="es">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SetLanguageCommand}" CommandParameter="es" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </FlexLayout>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{loc:Translate Settings_Theme}" Style="{StaticResource FieldLabel}" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="8">
+                        <Border Style="{StaticResource OptionPill}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding ThemeChoice}" Value="light">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Tomato}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{loc:Translate Settings_ThemeLight}" Style="{StaticResource OptionPillText}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding ThemeChoice}" Value="light">
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetThemeCommand}" CommandParameter="light" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                        <Border Style="{StaticResource OptionPill}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding ThemeChoice}" Value="dark">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Tomato}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{loc:Translate Settings_ThemeDark}" Style="{StaticResource OptionPillText}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding ThemeChoice}" Value="dark">
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetThemeCommand}" CommandParameter="dark" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </HorizontalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+
+            <Button Text="{loc:Translate Settings_Done}" Command="{Binding CloseCommand}"
+                    Style="{StaticResource PrimaryButton}" BackgroundColor="{StaticResource Tomato}"
+                    HorizontalOptions="Fill" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

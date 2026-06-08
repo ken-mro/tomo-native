@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- tomo brand colors (tomato) — drive the Android status bar / system chrome -->
+    <color name="colorPrimary">#f0564b</color>
+    <color name="colorPrimaryDark">#d8453b</color>
+    <color name="colorAccent">#f0564b</color>
+</resources>

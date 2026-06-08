@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+    <!-- MAUI's generated app theme (Maui.MainTheme.Base) sets
+         bottomNavigationViewStyle to the legacy support-library style
+         Widget.Design.BottomNavigationView. Shell, however, instantiates the
+         MaterialComponents BottomNavigationView, whose ThemeEnforcement requires
+         the Material itemTextAppearance* attributes that the legacy style lacks —
+         so the app crashes at startup ("requires ... Theme.MaterialComponents")
+         on a clean build. App resources override the dependency's, so re-parent
+         that style name onto the MaterialComponents one to supply the required
+         attributes. -->
+    <style name="Widget.Design.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView" />
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    tomo theme tokens, ported from src/styles.css.
+
+    These are the LIGHT defaults. Theming is driven at runtime by ThemeService,
+    which (a) swaps the theme tokens (Bg/Surface/TextColor/…) to the dark palette
+    when dark mode is active, and (b) swaps the mode-tint Accent (work = tomato,
+    break = leaf). Everything in the app consumes these via DynamicResource, so
+    both axes update live — the same model the web app uses with CSS variables.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Brand palette (fixed across themes) -->
+    <Color x:Key="Tomato">#f0564b</Color>
+    <Color x:Key="TomatoDark">#d8453b</Color>
+    <Color x:Key="Leaf">#5fb85c</Color>
+    <Color x:Key="LeafDark">#3e9a4a</Color>
+    <Color x:Key="CheekPink">#ff9b8a</Color>
+    <Color x:Key="Primary">#f0564b</Color>
+
+    <!-- Live mode-tint accent (default = work / tomato) -->
+    <Color x:Key="Accent">#f0564b</Color>
+    <Color x:Key="AccentDark">#d8453b</Color>
+
+    <!-- Theme tokens (light defaults; ThemeService swaps to dark at runtime) -->
+    <Color x:Key="Bg">#fdeae0</Color>
+    <Color x:Key="Bg2">#fff3ec</Color>
+    <Color x:Key="Surface">#ffffff</Color>
+    <Color x:Key="Surface2">#fff6f1</Color>
+    <Color x:Key="TextColor">#3a2a28</Color>
+    <Color x:Key="TextSoft">#927a73</Color>
+    <Color x:Key="Track">#143a2a28</Color>
+    <Color x:Key="BorderColor">#1a3a2a28</Color>
+
+</ResourceDictionary>

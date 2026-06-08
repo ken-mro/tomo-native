@@ -1,0 +1,45 @@
+# .NET / MAUI build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+*_i.c
+*.rsuser
+
+# .NET artifacts
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.binlog
+*.nupkg
+*.snupkg
+
+# MAUI / mobile signing & build
+*.keystore
+*.jks
+*.mobileprovision
+*.p12
+*.ipa
+*.apk
+*.aab
+*.app
+*.appx*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Misc
+*.swp
+*~

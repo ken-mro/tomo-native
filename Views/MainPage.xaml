@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Tomo.ViewModels"
+             xmlns:loc="clr-namespace:Tomo.Services.Localization"
+             x:Class="Tomo.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource Bg}">
+
+    <ScrollView x:Name="PageScroll">
+        <!-- Fill (not Center) so the subtree is measured with a bounded width; under a
+             Center/content-sized ancestor the tab strip's "*" columns collapse to their
+             text width (Auto-like), making the selected pill a different width per label. -->
+        <Grid x:Name="RootGrid" RowDefinitions="Auto,*" Padding="18,18,18,32" RowSpacing="18"
+              MaximumWidthRequest="480" HorizontalOptions="Fill">
+
+            <!-- Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="mascot.png" WidthRequest="40" HeightRequest="40" VerticalOptions="Center" />
+                    <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                        <Label Text="tomo" Style="{StaticResource Wordmark}" />
+                        <Label Text="{loc:Translate Tagline}" Style="{StaticResource Tagline}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                    <Button Text="{Binding ThemeGlyph}" Style="{StaticResource GhostButton}"
+                            Command="{Binding ToggleThemeCommand}" />
+                    <Button Text="⚙" Style="{StaticResource GhostButton}"
+                            Command="{Binding OpenSettingsCommand}" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Timer card. The inner CardGrid reflows between portrait (single column,
+                 stacked) and landscape (ring on the left, tabs/banner/side on the right) —
+                 see MainPage.xaml.cs ApplyOrientation, which mirrors the web app's
+                 landscape PWA layout. -->
+            <Border x:Name="CardBorder" Grid.Row="1" VerticalOptions="Start"
+                    BackgroundColor="{DynamicResource Surface}"
+                    StrokeThickness="0" Padding="24,26,24,30">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30" />
+                </Border.StrokeShape>
+                <!-- Tap anywhere on the card to dismiss a ringing alarm (StopAlarm is a
+                     no-op otherwise). Mirrors the web app's click-to-dismiss. -->
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding StopAlarmCommand}" />
+                </Border.GestureRecognizers>
+
+                <Grid x:Name="CardGrid" HorizontalOptions="Fill"
+                      RowSpacing="20" ColumnSpacing="20"
+                      ColumnDefinitions="*" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                    <!-- Mode tabs: equal thirds, full width so long labels never clip -->
+                    <Border x:Name="TabsView" Grid.Row="0" HorizontalOptions="Fill" Padding="5"
+                            BackgroundColor="{DynamicResource Surface2}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                            <Border Grid.Column="0" Style="{StaticResource ModeTabPill}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsWork}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Accent}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="{Binding WorkTab}" Style="{StaticResource ModeTabLabel}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsWork}" Value="True">
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectModeCommand}" CommandParameter="work" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource ModeTabPill}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsShort}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Accent}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="{Binding ShortTab}" Style="{StaticResource ModeTabLabel}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsShort}" Value="True">
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectModeCommand}" CommandParameter="short" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource ModeTabPill}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsLong}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Accent}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="{Binding LongTab}" Style="{StaticResource ModeTabLabel}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsLong}" Value="True">
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectModeCommand}" CommandParameter="long" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Banner -->
+                    <Border x:Name="BannerView" Grid.Row="1" BackgroundColor="{DynamicResource Surface2}"
+                            StrokeThickness="0" Padding="14,12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="22" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" VerticalOptions="Center">
+                            <Image Source="mascot.png" WidthRequest="40" HeightRequest="40" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding BannerHeading}" FontFamily="QuicksandBold" FontSize="16"
+                                       LineBreakMode="TailTruncation" MaxLines="1" />
+                                <!-- Fixed 2-line height so the banner (and everything below it) stays put
+                                     when switching modes, regardless of how long the localized sub-text is.
+                                     Hidden in landscape (compact) to save vertical space, like the web app. -->
+                                <Label x:Name="BannerSubLabel" Text="{Binding BannerSub}" FontSize="13"
+                                       TextColor="{DynamicResource TextSoft}"
+                                       LineBreakMode="WordWrap" MaxLines="2" HeightRequest="36"
+                                       VerticalTextAlignment="Start" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Ring. Drag around it like a dial to adjust the time while paused
+                         (StartInteraction/DragInteraction/EndInteraction → MainPage.xaml.cs). -->
+                    <Grid x:Name="RingView" Grid.Row="2" WidthRequest="260" HeightRequest="260"
+                          HorizontalOptions="Center">
+                        <GraphicsView x:Name="Ring"
+                                      StartInteraction="OnRingStart"
+                                      DragInteraction="OnRingDrag"
+                                      EndInteraction="OnRingEnd" />
+                        <!-- Input-transparent so drags pass through the labels to the ring. -->
+                        <VerticalStackLayout InputTransparent="True" CascadeInputTransparent="True"
+                                             VerticalOptions="Center" HorizontalOptions="Center" Spacing="2">
+                            <Label x:Name="RingTime" Text="{Binding TimeText}" Style="{StaticResource TimerTime}" />
+                            <Label x:Name="RingMode" Text="{Binding ModeLabel}" FontFamily="QuicksandSemiBold"
+                                   FontSize="14" CharacterSpacing="1" HorizontalTextAlignment="Center"
+                                   TextColor="{DynamicResource AccentDark}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Side column: progress dots, today count, controls, stop-alarm -->
+                    <VerticalStackLayout x:Name="SideView" Grid.Row="3" Spacing="20" HorizontalOptions="Fill">
+
+                        <!-- Progress dots -->
+                        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Dots}"
+                                               Spacing="9" HorizontalOptions="Center">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:Boolean">
+                                    <Ellipse WidthRequest="11" HeightRequest="11">
+                                        <Ellipse.Fill>
+                                            <Binding Path="." Converter="{StaticResource DotFill}" />
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+
+                        <!-- Today count -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                            <Label Text="{Binding TodayText}" FontFamily="QuicksandSemiBold" FontSize="13"
+                                   TextColor="{DynamicResource TextSoft}" VerticalOptions="Center" />
+                            <Button Text="↺" Command="{Binding ClearTodayCommand}" Style="{StaticResource GhostButton}"
+                                    WidthRequest="26" HeightRequest="26" FontSize="13" Padding="0" />
+                        </HorizontalStackLayout>
+
+                        <!-- Controls: icon-only round buttons (web app symbols) so no language clips -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="18" VerticalOptions="Center">
+
+                            <!-- Reset -->
+                            <Border WidthRequest="50" HeightRequest="50" BackgroundColor="{DynamicResource Surface2}"
+                                    StrokeThickness="0" SemanticProperties.Description="{Binding ResetLabel}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="25" />
+                                </Border.StrokeShape>
+                                <Path Data="M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5" Aspect="Uniform"
+                                      WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" VerticalOptions="Center"
+                                      Stroke="{DynamicResource TextSoft}" StrokeThickness="2.2"
+                                      StrokeLineCap="Round" StrokeLineJoin="Round" />
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ResetCommand}" />
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                            <!-- Primary (play / pause) -->
+                            <Border WidthRequest="66" HeightRequest="66" BackgroundColor="{DynamicResource Accent}"
+                                    StrokeThickness="0" SemanticProperties.Description="{Binding PrimaryLabel}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="33" />
+                                </Border.StrokeShape>
+                                <Grid HorizontalOptions="Center" VerticalOptions="Center">
+                                    <Path Data="M8 5v14l11-7z" Aspect="Uniform" WidthRequest="28" HeightRequest="28"
+                                          Fill="White" IsVisible="{Binding ShowPlay}"
+                                          HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Path Data="M6 5h4v14H6zM14 5h4v14h-4z" Aspect="Uniform" WidthRequest="26" HeightRequest="26"
+                                          Fill="White" IsVisible="{Binding ShowPause}"
+                                          HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Grid>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                            <!-- Skip -->
+                            <Border WidthRequest="50" HeightRequest="50" BackgroundColor="{DynamicResource Surface2}"
+                                    StrokeThickness="0" SemanticProperties.Description="{Binding SkipLabel}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="25" />
+                                </Border.StrokeShape>
+                                <Path Data="M6 5v14l9-7zM16 5h3v14h-3z" Aspect="Uniform"
+                                      WidthRequest="22" HeightRequest="22" HorizontalOptions="Center" VerticalOptions="Center"
+                                      Fill="{DynamicResource AccentDark}" />
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SkipCommand}" />
+                                </Border.GestureRecognizers>
+                            </Border>
+
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    tomo app-level styles, ported from src/styles.css.
+    Colors come from Colors.xaml tokens. The mode-tint accent is referenced via
+    DynamicResource so it re-tints live when ThemeService swaps it.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:conv="clr-namespace:Tomo.Converters">
+
+    <!-- Converters -->
+    <conv:BoolToBrushConverter x:Key="DotFill" TrueKey="Accent" FalseKey="Track" />
+    <conv:BoolToGlyphConverter x:Key="RadioGlyph" TrueGlyph="●" FalseGlyph="○" />
+
+    <!-- Mode tab pill: a Border that FILLS its equal column, so the active pill is the
+         same width in every language. (Buttons sized to their own text, so the pill
+         width changed per locale — wide for "Long Break", narrow for "Work".) -->
+    <Style x:Key="ModeTabPill" TargetType="Border">
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="HeightRequest" Value="38" />
+        <Setter Property="Padding" Value="2,0" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="StrokeThickness" Value="0" />
+    </Style>
+    <Style x:Key="ModeTabLabel" TargetType="Label">
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSoft}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+
+    <!-- Selectable option pill (language / theme): Border+Label so text never clips
+         (Buttons truncated "English" → "Englis"); fixed-brand fill when selected. -->
+    <Style x:Key="OptionPill" TargetType="Border">
+        <Setter Property="HeightRequest" Value="38" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface2}" />
+        <Setter Property="StrokeThickness" Value="0" />
+    </Style>
+    <Style x:Key="OptionPillText" TargetType="Label">
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSoft}" />
+    </Style>
+
+    <!-- Pages -->
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Bg}" />
+    </Style>
+
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor" Value="{DynamicResource Bg}" />
+        <Setter Property="Shell.FlyoutBehavior" Value="Disabled" />
+        <!-- On-brand nav-bar chrome (fallback; pages hide the nav bar and use custom headers) -->
+        <Setter Property="Shell.NavBarHasShadow" Value="False" />
+        <Setter Property="Shell.TitleColor" Value="{DynamicResource TextColor}" />
+        <Setter Property="Shell.ForegroundColor" Value="{DynamicResource TextColor}" />
+    </Style>
+
+    <!-- Default label -->
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource TextColor}" />
+        <Setter Property="FontFamily" Value="Quicksand" />
+    </Style>
+
+    <!-- Activity indicator -->
+    <Style TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{DynamicResource Accent}" />
+    </Style>
+
+    <!-- Brand wordmark -->
+    <Style x:Key="Wordmark" TargetType="Label">
+        <Setter Property="FontFamily" Value="FredokaMedium" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="TextColor" Value="{StaticResource Tomato}" />
+    </Style>
+
+    <Style x:Key="Tagline" TargetType="Label">
+        <Setter Property="FontFamily" Value="Quicksand" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="CharacterSpacing" Value="1.5" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSoft}" />
+    </Style>
+
+    <!-- Big timer number -->
+    <Style x:Key="TimerTime" TargetType="Label">
+        <Setter Property="FontFamily" Value="FredokaMedium" />
+        <Setter Property="FontSize" Value="60" />
+        <Setter Property="TextColor" Value="{DynamicResource TextColor}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- Section heading inside settings -->
+    <Style x:Key="SectionHeading" TargetType="Label">
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CharacterSpacing" Value="1" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSoft}" />
+    </Style>
+
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Primary pill button (mode-tinted) -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Accent}" />
+        <Setter Property="CornerRadius" Value="26" />
+        <Setter Property="HeightRequest" Value="52" />
+        <Setter Property="MinimumWidthRequest" Value="132" />
+        <Setter Property="Padding" Value="28,0" />
+    </Style>
+
+    <!-- Ghost / icon button -->
+    <Style x:Key="GhostButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSoft}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface2}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Borderless secondary (reset/skip) -->
+    <Style x:Key="SoftButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="QuicksandSemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSoft}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface2}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="Padding" Value="18,0" />
+    </Style>
+
+</ResourceDictionary>
